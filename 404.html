@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found | Y’all Good</title>
+  <meta name="theme-color" content="#0A110B">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&amp;family=DM+Mono:wght@400;500&amp;family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <!--
+    GitHub Pages serves this 404 page at whatever address was requested, so relative links
+    break for deep paths like /REPO/a/b. This finds the site root by looking for favicon.svg
+    up the folder tree and points every link and asset at it. Works at the domain root and
+    on a project subpath (https://USER.github.io/REPO/).
+  -->
+  <script>
+  (function () {
+    var parts = location.pathname.split("/").filter(Boolean);
+    if (parts.length && /\.html?$/i.test(parts[parts.length - 1])) parts.pop();
+    var candidates = [];
+    for (var i = parts.length; i >= 0; i--) candidates.push("/" + parts.slice(0, i).join("/") + (i ? "/" : ""));
+    function probe(k) {
+      if (k >= candidates.length) return;
+      var base = candidates[k];
+      fetch(base + "favicon.svg", { method: "HEAD" }).then(function (r) {
+        if (!r.ok) return probe(k + 1);
+        document.querySelectorAll("[href], [src]").forEach(function (el) {
+          ["href", "src"].forEach(function (attr) {
+            var v = el.getAttribute(attr);
+            if (!v || /^(https?:|mailto:|tel:|data:|#)/i.test(v)) return;
+            el.setAttribute(attr, base + v.replace(/^\.?\//, ""));
+          });
+        });
+      }).catch(function () { probe(k + 1); });
+    }
+    probe(0);
+  })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="index.html" aria-label="Y’all Good — home"><img class="logo-mark" src="brand/mark.svg" alt="" width="46" height="46"><img class="logo-word" src="brand/wordmark-dark.svg" alt="Y’all Good" width="150" height="39"></a>
+    </div>
+  </header>
+  <main id="main" class="page">
+    <div class="wrap">
+      <p class="kicker">Error 404</p>
+      <h1>Page <em>not found.</em></h1>
+      <p class="lead">That page doesn’t exist or has moved. The link below takes you back to the home page.</p>
+      <div class="btn-row">
+        <a class="btn btn-honey" href="index.html">Back to the home page</a>
+        <a class="btn btn-ghost" href="index.html#contact">Book a Free Intro Call</a>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-inner">
+        <a class="logo" href="index.html" aria-label="Y’all Good — home"><img class="logo-mark" src="brand/mark.svg" alt="" width="46" height="46"><img class="logo-word" src="brand/wordmark-dark.svg" alt="Y’all Good" width="150" height="39"></a>
+        <div class="footer-links"><a href="privacy.html">Privacy</a><span class="footer-note">© 2026 Y’all Good LLC · Where better begins.</span></div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
